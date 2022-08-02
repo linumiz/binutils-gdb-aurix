@@ -1440,6 +1440,7 @@ case $cpu-$vendor in
 			| tic55x \
 			| tic6x \
 			| tic80 \
+			| tricore \
 			| tron \
 			| ubicom32 \
 			| v70 \
