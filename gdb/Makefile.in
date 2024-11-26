@@ -1547,6 +1547,7 @@ HFILES_NO_SRCDIR = \
 	arch/ppc-linux-common.h \
 	arch/ppc-linux-tdesc.h \
 	arch/riscv.h \
+	arch/tricore.h \
 	arch/x86-linux-tdesc-features.h \
 	arch/x86-linux-tdesc.h \
 	cli/cli-cmds.h \
@@ -1661,6 +1662,7 @@ ALLDEPFILES = \
 	arch/ppc-linux-common.c \
 	arch/riscv.c \
 	arch/tic6x.c \
+	arch/tricore.c \
 	aarch32-tdep.c \
 	aarch64-fbsd-nat.c \
 	aarch64-fbsd-tdep.c \

@@ -88,6 +88,7 @@ s390-tevx-linux64-expedite = r14l,r15l,pswa
 s390-gs-linux64-expedite = r14,r15,pswa
 s390x-expedite = r14,r15,pswa
 tic6x-expedite = A15,PC
+tricore-expedite = a10,pc
 
 
 XSLTPROC = xsltproc
@@ -180,6 +181,7 @@ i386-feature = 1
 loongarch-feature = 1
 riscv-feature = 1
 tic6x-feature = 1
+tricore-feature = 1
 
 all: $(OUTPUTS)
 
@@ -247,7 +249,8 @@ FEATURE_XMLFILES = aarch64-core.xml \
 	riscv/64bit-fpu.xml \
 	tic6x-c6xp.xml \
 	tic6x-core.xml \
-	tic6x-gp.xml
+	tic6x-gp.xml \
+	tricore-core.xml
 
 FEATURE_CFILES = $(patsubst %.xml,%.c,$(FEATURE_XMLFILES))
 
