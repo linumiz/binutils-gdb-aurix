@@ -396,9 +396,9 @@ ifile_p1:
 	|	REGION_MAP_K '(' NAME ',' mustbe_exp ',' mustbe_exp ',' mustbe_exp ')'
 		{ lang_add_memory_region_map (
 		    $3,
-		    exp_get_vma ($5, 0, "region origin"),
-		    exp_get_vma ($7, 0, "region length"),
-		    exp_get_vma ($9, 0, "alternate origin")
+		    exp_get_vma ($5, NULL, 0, "region origin"),
+		    exp_get_vma ($7, NULL, 0, "region length"),
+		    exp_get_vma ($9, NULL, 0, "alternate origin")
 		  );
 		}
 	|	COREID_K '=' NAME
@@ -1646,7 +1646,7 @@ section_order:	NAME ':'
 		{
 		  ldlex_wild ();
 		  lang_enter_output_section_statement
-		    ($1, NULL, 0, NULL, NULL, NULL, NULL, 0, 0);
+		    ($1, NULL, 0, NULL, NULL, NULL, NULL, 0, 0, 0);
 		}
 		'{'
 		statement_list_opt

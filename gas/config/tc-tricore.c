@@ -86,7 +86,7 @@ const char FLT_CHARS[] = "fFdD";
 
 /* Additional assembler flags.  */
 
-const char *md_shortopts = "VYm:";
+const char md_shortopts[] = "VYm:";
 
 /* Additional assembler options.  */
 
@@ -97,7 +97,7 @@ const char *md_shortopts = "VYm:";
 #define OPTION_WARN_CRC32       (OPTION_MD_BASE + 4)
 #define OPTION_RELOC_ASM        (OPTION_MD_BASE + 5)
 
-struct option md_longopts[] =
+const struct option md_longopts[] =
 {
   {"dont-optimize", no_argument, NULL, OPTION_NOOPT},
   {"insn32-only", no_argument, NULL, OPTION_INSN32_ONLY},
@@ -108,7 +108,7 @@ struct option md_longopts[] =
   {NULL, no_argument, NULL, 0}
 };
 
-size_t md_longopts_size = sizeof md_longopts;
+const size_t md_longopts_size = sizeof md_longopts;
 
 /* Additional and overridden pseudo opcodes.  */
 
@@ -1729,6 +1729,8 @@ pcp_init_word (flag)
 
 /* This is the callback function for the .bit/.lbit pseudo opcodes.  */
 
+#pragma GCC diagnostic ignored "-Wstack-usage="
+
 static void
 create_bit (int global)
 {
@@ -1827,7 +1829,7 @@ create_bit (int global)
       SKIP_WHITESPACE ();
       if (*input_line_pointer != ',')
 	{
-	  if (is_end_of_line[(unsigned char) *input_line_pointer])
+    if (is_end_of_line (*input_line_pointer))
 	    {
 	      as_bad (_("Missing initialization value for bit variable"));
 	      return;
@@ -1943,6 +1945,7 @@ create_bit (int global)
         printf ("%d,<%s>\n", val, sname);
     }
 }
+#pragma GCC diagnostic pop
 
 /* This is the callback function for .bpos and friends.  */
 
@@ -8065,7 +8068,7 @@ void
 md_apply_fix (fixS *fixP, valueT *valP, segT segment ATTRIBUTE_UNUSED)
 {
   char *buf = fixP->fx_where + fixP->fx_frag->fr_literal;
-  unsigned long opcode;
+  unsigned long opcode = 0;
   enum bfd_reloc_code_real reloc = fixP->fx_r_type;
   long val;
   int len32;

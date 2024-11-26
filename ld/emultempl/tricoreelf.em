@@ -185,6 +185,49 @@ cat >>e${EMULATION_NAME}.c <<EOF
 
 #include "elf/tricore.h"
 
+#ifndef OPTION_RELAX_BDATA
+#define OPTION_RELAX_BDATA		301
+#endif
+#ifndef OPTION_RELAX_24REL
+#define OPTION_RELAX_24REL		(OPTION_RELAX_BDATA + 1)
+#endif
+#ifndef OPTION_DEBUG_RELAX
+#define OPTION_DEBUG_RELAX		(OPTION_RELAX_24REL + 1)
+#endif
+#ifndef OPTION_DISASS_REPORT
+#define OPTION_DISASS_REPORT	(OPTION_NO_RELAX + 1)
+#endif
+#ifndef OPTION_CALLINFO
+#define OPTION_CALLINFO 		(OPTION_DISASS_REPORT + 1)
+#endif
+#ifndef OPTION_NOFCALLFRET
+#define OPTION_NOFCALLFRET		(OPTION_CALLINFO + 1)
+#endif
+#ifndef OPTION_SORT_SDA
+#define OPTION_SORT_SDA			(OPTION_NOFCALLFRET + 1)
+#endif
+#ifndef OPTION_MULTI_SDAS
+#define OPTION_MULTI_SDAS		(OPTION_SORT_SDA + 1)
+#endif
+#ifndef OPTION_PCP_MAP
+#define OPTION_PCP_MAP			(OPTION_MULTI_SDAS + 1)
+#endif
+#ifndef OPTION_DEBUG_PCPMAP
+#define OPTION_DEBUG_PCPMAP		(OPTION_PCP_MAP + 1)
+#endif
+#ifndef OPTION_CHECK_SDATA
+#define OPTION_CHECK_SDATA		(OPTION_DEBUG_PCPMAP + 1)
+#endif
+#ifndef OPTION_CORE_ARCH
+#define OPTION_CORE_ARCH		(OPTION_CHECK_SDATA + 1)
+#endif
+#ifndef OPTION_EXPORT_SYMS
+#define OPTION_EXPORT_SYMS		(OPTION_CORE_ARCH + 1)
+#endif
+#ifndef OPTION_CORE_NUMBER
+#define OPTION_CORE_NUMBER		(OPTION_EXPORT_SYMS + 1)
+#endif
+
 char *tricore_elf32_get_scriptdir (char *);
 // TODO static void parse_pcpmap_args (char *);
 static void parse_arch_args (char *);

@@ -182,7 +182,7 @@ carray_get_section_contents (bfd *abfd,
 			     bfd_size_type count)
 {
   if (bfd_seek (abfd, offset, SEEK_SET) != 0
-      || bfd_bread (location, count, abfd) != count)
+      || bfd_read (location, count, abfd) != count)
     return false;
   return true;
 }
@@ -365,7 +365,8 @@ static bool
 carray_bfd_copy_private_section_data (bfd *ibfd,
 				      asection *isec,
 				      bfd *obfd,
-				      asection *osec)
+              asection *osec,
+              struct bfd_link_info *link_info ATTRIBUTE_UNUSED)
 {
   if (isec->size <= 0)
     return true;
@@ -421,7 +422,7 @@ carray_write_object_contents (bfd *abfd)
 
 #define CARRAY_WRITE_BUF(abfd) {\
   len = (bfd_size_type)strlen (buf);\
-  if (bfd_bwrite (buf, len, abfd) != len)\
+  if (bfd_write (buf, len, abfd) != len)\
     {\
       return false;\
     }\
